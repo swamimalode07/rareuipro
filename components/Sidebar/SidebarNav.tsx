@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  blocks,
   CATEGORY_LABELS,
   CATEGORY_ORDER,
   components,
@@ -64,35 +65,41 @@ const Rail = ({
   </span>
 );
 
-// bucketing keeps a category that is missing from CATEGORY_ORDER in the nav
-const buckets = new Map<ComponentCategory, ComponentItem[]>();
-for (const component of components) {
-  const bucket = buckets.get(component.category);
-  if (bucket) bucket.push(component);
-  else buckets.set(component.category, [component]);
-}
-
 const rank = (category: ComponentCategory) => {
   const index = CATEGORY_ORDER.indexOf(category);
   return index === -1 ? CATEGORY_ORDER.length : index;
 };
 
-const groups = [...buckets.entries()]
-  .sort(([a], [b]) => rank(a) - rank(b))
-  .map(([category, items]) => ({
-    category,
-    label: CATEGORY_LABELS[category],
-    items,
-  }));
+// bucketing keeps a category that is missing from CATEGORY_ORDER in the nav
+function groupByCategory(list: ComponentItem[]) {
+  const buckets = new Map<ComponentCategory, ComponentItem[]>();
+  for (const item of list) {
+    const bucket = buckets.get(item.category);
+    if (bucket) bucket.push(item);
+    else buckets.set(item.category, [item]);
+  }
+  return [...buckets.entries()]
+    .sort(([a], [b]) => rank(a) - rank(b))
+    .map(([category, items]) => ({
+      category,
+      label: CATEGORY_LABELS[category],
+      items,
+    }));
+}
 
-const SidebarGroup = ({
+const componentGroups = groupByCategory(components);
+const blockGroups = groupByCategory(blocks);
+
+type NavItem = Pick<ComponentItem, "name" | "href">;
+
+export const SidebarGroup = ({
   label,
   items,
   activeHref,
   onNavigate,
 }: {
   label: string;
-  items: ComponentItem[];
+  items: NavItem[];
   activeHref: string;
   onNavigate?: () => void;
 }) => {
@@ -213,10 +220,12 @@ const SidebarNav = ({
   className?: string;
 }) => {
   const pathname = usePathname();
+  const onBlocks = pathname.startsWith("/blocks");
+  const groups = onBlocks ? blockGroups : componentGroups;
 
   return (
     <nav
-      aria-label="Components"
+      aria-label={onBlocks ? "Blocks" : "Components"}
       data-slot="sidebar-nav"
       className={cn("flex flex-col gap-5", className)}
     >

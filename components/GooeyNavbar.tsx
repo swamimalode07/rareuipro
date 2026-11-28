@@ -10,7 +10,8 @@ import { cn } from "@/lib/utils";
 
 const LINKS = [
   { label: "Components", href: "/components" },
-  { label: "Templates", href: "/templates" },
+  { label: "Blocks", href: "/blocks" },
+  // { label: "Templates", href: "/templates" },
 ];
 
 const pill =

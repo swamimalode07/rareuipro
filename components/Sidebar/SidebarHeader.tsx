@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +11,8 @@ export default function SidebarHeader({
   onNavigate?: () => void;
   className?: string;
 }) {
+  const onBlocks = usePathname().startsWith("/blocks");
+
   return (
     <nav
       aria-label="Breadcrumb"
@@ -25,11 +30,11 @@ export default function SidebarHeader({
         /
       </span>
       <Link
-        href="/components"
+        href={onBlocks ? "/blocks" : "/components"}
         onClick={onNavigate}
         className="text-foreground"
       >
-        Components
+        {onBlocks ? "Blocks" : "Components"}
       </Link>
     </nav>
   );

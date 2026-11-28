@@ -287,6 +287,27 @@
       ]
     },
     {
+      "name": "ai-chat",
+      "type": "registry:block",
+      "title": "AI Chat",
+      "description": "A full chat interface with conversation history, streaming replies, attachments and voice.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "@rareui-pro/attachment-tray",
+        "@rareui-pro/voice-orb",
+        "https://raw.githubusercontent.com/swamimalode07/rare-ui/main/public/r/ai-status.json"
+      ],
+      "files": [
+        {
+          "path": "components/blocks/ai-chat.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "device-mockups",
       "type": "registry:ui",
       "title": "Device Mockups",

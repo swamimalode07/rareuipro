@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { components } from "@/lib/components";
+import { blocks, components } from "@/lib/components";
 import { SITE_URL } from "@/lib/site";
 
 const lastModified = new Date("2026-07-30");
@@ -19,11 +19,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/templates`,
+      url: `${SITE_URL}/blocks`,
       lastModified,
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    // {
+    //   url: `${SITE_URL}/templates`,
+    //   lastModified,
+    //   changeFrequency: "weekly",
+    //   priority: 0.8,
+    // },
     {
       url: `${SITE_URL}/testimonials`,
       lastModified,
@@ -44,6 +50,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...components.map((component) => ({
       url: `${SITE_URL}${component.href}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...blocks.map((block) => ({
+      url: `${SITE_URL}${block.href}`,
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.8,

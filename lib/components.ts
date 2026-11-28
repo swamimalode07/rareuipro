@@ -1163,8 +1163,96 @@ export const gallerySections: ComponentSection[] = [
   })),
 ].filter((section) => section.items.length > 0);
 
+// whole sections built from the components; they share the docs shell, so they use the same shape
+export const blocks: ComponentItem[] = [
+  {
+    name: "AI Chat",
+    href: "/blocks/ai-chat",
+    category: "ai",
+    registry: "ai-chat",
+    isNew: true,
+    description:
+      "A full chat interface with conversation history, streaming replies, attachments and voice.",
+    dependencies: [{ name: "motion" }],
+    interaction:
+      "Start from the greeting or a suggestion card, and the composer glides from the middle down to its place. While the model thinks, a status shows each step as it happens; when the reply is done, it reads how long it took and opens to show the steps. Replies stream in with formatting and code blocks, and can be copied, regenerated or rated. Switch models from the header, search or delete past chats in the sidebar, or switch to voice. Press Escape to stop a reply.",
+    props: [
+      {
+        name: "respond",
+        type: "(input: { prompt, files, model, history, signal }) => AsyncIterable<string | { thinking: string }>",
+        description:
+          "Streams a reply. Yield { thinking } for each reasoning step, then text as it arrives, and stop when the signal aborts. A demo reply is used when omitted.",
+      },
+      {
+        name: "models",
+        type: "{ id: string; name: string; description?: string }[]",
+        description:
+          "The models offered in the header. The chosen id is passed to respond. The picker hides with a single model.",
+      },
+      {
+        name: "initialConversations",
+        type: "Conversation[]",
+        description:
+          "The history shown in the sidebar at first. Defaults to a few sample chats.",
+      },
+      {
+        name: "suggestions",
+        type: "{ title: string; description: string; prompt: string; icon?: ReactNode }[]",
+        description: "The cards offered under the composer on a new chat.",
+      },
+      {
+        name: "greeting",
+        type: "[string, string]",
+        default: '["Hi there,", "what should we work on?"]',
+        description: "The two lines over a new chat; the first is dimmed.",
+      },
+      {
+        name: "name",
+        type: "string",
+        default: '"Assistant"',
+        description: "Shown next to the logo at the top of the sidebar.",
+      },
+      {
+        name: "logo",
+        type: "ReactNode",
+        description:
+          "The mark beside the name. Defaults to the first letter of the name.",
+      },
+      {
+        name: "user",
+        type: "{ name: string; detail?: string; avatar?: string }",
+        description:
+          "Shown at the bottom of the sidebar. Without an avatar, initials are used.",
+      },
+    ],
+    usage: `import AiChat from "@/components/ai-chat";
+
+export default function Assistant() {
+  return (
+    <AiChat
+      name="Acme AI"
+      initialConversations={[]}
+      respond={async function* ({ prompt, model, signal }) {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          body: JSON.stringify({ prompt, model }),
+          signal,
+        });
+        const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) return;
+          yield value;
+        }
+      }}
+    />
+  );
+}`,
+  },
+];
+
 export function activeComponent(pathname: string): ComponentItem | undefined {
-  return components.find((c) => c.href === pathname);
+  return [...components, ...blocks].find((c) => c.href === pathname);
 }
 
 export function registryComponent(name: string): ComponentItem | undefined {
