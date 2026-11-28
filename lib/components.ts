@@ -659,6 +659,154 @@ export default function Result({ prompt, url }: { prompt: string; url?: string }
 }`,
   },
   {
+    name: "Light Switch",
+    href: "/components/lightswitch",
+    category: "inputs",
+    registry: "light-switch",
+    isNew: true,
+    description: "A toggle that looks and moves like a real rocker light switch.",
+    dependencies: [{ name: "motion" }],
+    interaction:
+      "Click or press Space to flip it. The rocker tips into the plate, its shading shifts with the light, and a small dot turns orange when it is on.",
+    props: [
+      {
+        name: "checked",
+        type: "boolean",
+        description: "Whether it is on, for controlled use.",
+      },
+      {
+        name: "defaultChecked",
+        type: "boolean",
+        default: "false",
+        description: "Whether it starts on when uncontrolled.",
+      },
+      {
+        name: "onCheckedChange",
+        type: "(checked: boolean) => void",
+        description: "Called with the new state when it flips.",
+      },
+      {
+        name: "glow",
+        type: "boolean",
+        default: "false",
+        description: "Casts a warm light around the plate while it is on.",
+      },
+      {
+        name: "aria-label",
+        type: "string",
+        default: '"Light"',
+        description: "What the switch controls, read by screen readers.",
+      },
+    ],
+    usage: `import LightSwitch from "@/components/ui/light-switch";
+
+export default function Settings() {
+  return <LightSwitch aria-label="Kitchen light" onCheckedChange={(on) => console.log(on)} />;
+}`,
+  },
+  {
+    name: "Signature Pad",
+    href: "/components/signaturepad",
+    category: "inputs",
+    registry: "signature-pad",
+    isNew: true,
+    description: "A field for drawing a signature with smooth, natural ink.",
+    dependencies: [],
+    interaction:
+      "Draw with a mouse, finger or pen. Lines thin out as you move faster, and follow real pressure with a pen. The hint clears away as soon as you start. Undo removes the last stroke and Clear starts over.",
+    props: [
+      {
+        name: "penWidth",
+        type: "number",
+        default: "2.6",
+        description: "The base thickness of the ink, in pixels.",
+      },
+      {
+        name: "onSignatureChange",
+        type: "(dataUrl: string | null) => void",
+        description: "Called after each stroke, undo or clear with the signature as a PNG data URL, or null when empty.",
+      },
+      {
+        name: "placeholder",
+        type: "string",
+        default: '"Sign here"',
+        description: "The hint shown before signing.",
+      },
+    ],
+    usage: `import SignaturePad from "@/components/ui/signature-pad";
+
+export default function Agreement() {
+  return <SignaturePad onSignatureChange={(png) => console.log(png)} />;
+}`,
+  },
+  {
+    name: "Dial",
+    href: "/components/dial",
+    category: "inputs",
+    registry: "dial",
+    isNew: true,
+    description: "A rotary knob for picking a value, like a hi-fi volume control.",
+    dependencies: [{ name: "motion" }],
+    interaction:
+      "Click anywhere on the dial to jump to that value, or drag around it and the knob follows your pointer. Scroll over it or use the arrow keys for single steps, Page Up and Page Down for bigger jumps, and Home and End for the limits. The ring of ticks lights up to the current value.",
+    props: [
+      {
+        name: "value",
+        type: "number",
+        description: "The current value, for controlled use.",
+      },
+      {
+        name: "defaultValue",
+        type: "number",
+        description: "The starting value when uncontrolled. Defaults to min.",
+      },
+      {
+        name: "onValueChange",
+        type: "(value: number) => void",
+        description: "Called with the new value as the knob turns.",
+      },
+      {
+        name: "min",
+        type: "number",
+        default: "0",
+        description: "The lowest value.",
+      },
+      {
+        name: "max",
+        type: "number",
+        default: "100",
+        description: "The highest value.",
+      },
+      {
+        name: "step",
+        type: "number",
+        default: "1",
+        description: "The size of each step. Values snap to it.",
+      },
+      {
+        name: "label",
+        type: "string",
+        default: '"Value"',
+        description: "Shown under the value and read by screen readers.",
+      },
+      {
+        name: "format",
+        type: "(value: number) => string",
+        description: "Turns the value into the text shown, like adding a percent sign.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Stops all input and dims the dial.",
+      },
+    ],
+    usage: `import Dial from "@/components/ui/dial";
+
+export default function Mixer() {
+  return <Dial label="Volume" defaultValue={40} format={(v) => \`\${v}%\`} />;
+}`,
+  },
+  {
     name: "Notification Menu",
     href: "/components/notificationmenu",
     category: "feedback",

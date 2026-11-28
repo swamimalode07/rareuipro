@@ -5,6 +5,9 @@ import { Mail, Music2, PenTool } from "lucide-react";
 import AttachmentTray from "@/components/pro/attachment-tray";
 import ChipWheel from "@/components/pro/chip-wheel";
 import { Phone } from "@/components/pro/device-mockups";
+import Dial from "@/components/pro/dial";
+import LightSwitch from "@/components/pro/light-switch";
+import SignaturePad from "@/components/pro/signature-pad";
 import Folder from "@/components/pro/folder";
 import HalftoneReveal from "@/components/pro/halftone-reveal";
 import ImageGeneration from "@/components/pro/image-generation";
@@ -96,6 +99,26 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       <SlidingPuzzle
         className="w-44"
         prompt="Soft clouds drifting across an orange sky"
+      />
+    </div>
+  ),
+  "light-switch": (
+    <div className="flex size-full items-center justify-center bg-white dark:bg-[#1A1A1A]">
+      <LightSwitch defaultChecked tabIndex={-1} />
+    </div>
+  ),
+  "signature-pad": (
+    <div className="flex size-full items-center justify-center bg-white px-6 dark:bg-[#1A1A1A]">
+      <SignaturePad />
+    </div>
+  ),
+  dial: (
+    <div className="flex size-full items-center justify-center bg-white dark:bg-[#1A1A1A]">
+      <Dial
+        label="Volume"
+        defaultValue={60}
+        format={(v) => `${v}%`}
+        className="origin-center scale-90"
       />
     </div>
   ),

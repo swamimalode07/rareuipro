@@ -236,6 +236,57 @@
       ]
     },
     {
+      "name": "light-switch",
+      "type": "registry:ui",
+      "title": "Light Switch",
+      "description": "A toggle that looks and moves like a real rocker light switch.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/pro/light-switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:ui",
+      "title": "Signature Pad",
+      "description": "A field for drawing a signature with smooth, natural ink.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/pro/signature-pad.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dial",
+      "type": "registry:ui",
+      "title": "Dial",
+      "description": "A rotary knob for picking a value, like a hi-fi volume control.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/pro/dial.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "device-mockups",
       "type": "registry:ui",
       "title": "Device Mockups",
