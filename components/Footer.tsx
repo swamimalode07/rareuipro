@@ -14,7 +14,8 @@ const COLUMNS = [
     title: "Product",
     links: [
       { label: "Components", href: "/components" },
-      { label: "Templates", href: "/templates" },
+      { label: "Blocks", href: "/blocks" },
+      // { label: "Templates", href: "/templates" },
       { label: "Get Pro", href: "/account" },
     ],
   },
